@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="{% static 'core/style.css' %}" rel="stylesheet">
+        <title>Sistema de Inventario</title>
+    </head>
+    <body>
+    <div class="sidebar">
+        <h2>Inventario</h2>
+        <a href="{% url 'base' %}">🏠 Dashboard</a>
+        <a href="{% url 'productos' %}">📦 Productos</a>
+        <a href="{% url 'proveedores' %}">🚚 Proveedores</a>
+        <a href="/wip/">🛒 Compras</a>
+        <a href="/wip/">📈 Movimientos</a>
+        <a href="/wip/">📊 Reportes</a>
+        <a href="/wip/">👥 Usuarios</a>
+        <a href="/wip/">⚙ Configuración</a>
+    </div>
+    <div class="main">
+        <div class="top">
+            <h2>Dashboard</h2>
+            <div id = "user">
+                {% if request.user.is_authenticated %}
+                    <div> {{ user.username }} | <form method="POST" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn btn-danger">Cerrar sesión</button></form></div>
+                {% else %}
+                    <div>Invitado | <button><a style = "text-decoration: none; color: white " href="{% url 'login' %}"> Iniciar sesion</a></button></div>
+                {% endif %}
+            </div>
+        </div>
+        {% block content %}
+            <div class="content">
+                <div class="cards">
+                    <div class="card"><h3>Productos</h3><p>{{ stock }}</p></div>
+                    <div class="card"><h3>Categorías</h3><p>{{ categorias }}</p></div>
+                    <div class="card"><h3>Proveedores</h3><p>{{ proveedores }}</p></div>
+                    <div class="card"><h3>Stock Bajo</h3><p>{{ stock }} </p></div>
+                </div>
+                <div class="section">
+                    <h2>Últimos movimientos</h2><br>
+                    <table>
+                        <tr><th>Producto</th><th>Tipo</th><th>Cantidad</th><th>Fecha</th></tr>
+                        <tr><td>Laptop HP</td><td>Entrada</td><td>+10</td><td>22/07/2026</td></tr>
+                        <tr><td>Mouse Logitech</td><td>Salida</td><td>-2</td><td>22/07/2026</td></tr>
+                        <tr><td>Monitor LG</td><td>Entrada</td><td>+15</td><td>22/07/2026</td></tr>
+                    </table>
+                </div>
+            </div>
+        {% endblock %}
+    </div>
+    </body>
+</html>

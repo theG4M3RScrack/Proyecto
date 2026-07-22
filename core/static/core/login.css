@@ -1,0 +1,197 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#2b5876,#4e4376);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.contenedor{
+
+    width:420px;
+
+    background:#ffffff;
+
+    border-radius:15px;
+
+    padding:40px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+}
+
+h1{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    color:#333;
+
+}
+
+.caja{
+
+    margin-bottom:18px;
+
+}
+
+label{
+
+    display:block;
+
+    margin-bottom:6px;
+
+    color:#555;
+
+    font-weight:bold;
+
+}
+
+input{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #d0d0d0;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+input:focus{
+
+    border-color:#4e4376;
+
+    box-shadow:0 0 8px rgba(78,67,118,.35);
+
+    outline:none;
+
+}
+
+button{
+
+    width:100%;
+
+    margin-top:10px;
+
+    padding:13px;
+
+    background:#4e4376;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#2b5876;
+
+    transform:translateY(-2px);
+
+}
+
+p{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    color:#666;
+
+}
+
+a{
+
+    color:#4e4376;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+}
+
+a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* Mensajes de error */
+
+.error{
+
+    background:#ffe4e4;
+
+    color:#c00000;
+
+    border:1px solid #ffb3b3;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+}
+
+/* Mensajes de éxito */
+
+.success{
+
+    background:#dff6dd;
+
+    color:#166534;
+
+    border:1px solid #8fd19e;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+}
+
+/* Adaptación para celulares */
+
+@media(max-width:500px){
+
+    .contenedor{
+
+        width:100%;
+
+        padding:30px;
+
+    }
+
+}

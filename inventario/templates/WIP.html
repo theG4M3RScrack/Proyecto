@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="content">
+
+    <div class="header-page">
+        <h1>WIP</h1>
+        {% if request.user.is_staff %}
+            <a href="#" class="btn">
+                + WIP
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="section">
+
+        <div class="search">
+
+            <input
+                type="text"
+                placeholder="WIP..."
+            >
+
+        </div>
+
+        <table>
+            <thead>
+
+                <tr>
+                    WIP
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+                <tr>
+                    WIP
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

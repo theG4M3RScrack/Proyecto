@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="content">
+
+    <div class="header-page">
+        <h1>🚚 Marcas</h1>
+        {% if request.user.is_staff %}
+            <a href="#" class="btn">
+                + Nuevo Proveedor
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="section">
+
+        <div class="search">
+
+            <input
+                type="text"
+                placeholder="Buscar proveedores..."
+            >
+
+        </div>
+
+        <table>
+            <thead>
+
+                <tr>
+                    <th>Nombre</th>
+
+                    <th>Número telefonico</th>
+
+                    <th>Correo electrónico</th>
+
+                    <th>Dirección</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+                <tr>
+                    {% for proveedor in proveedores %}
+
+                        <td>P{{ proveedor.nombre }}</td>
+
+                        <td>{{ proveedor.telefono }}</td>
+
+                        <td>{{ proveedor.correo }}</td>
+
+                        <td>{{ proveedor.direccion }}</td>
+
+                    {% endfor %}
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

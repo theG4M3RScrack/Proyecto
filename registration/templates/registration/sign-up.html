@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'core/login.css' %}">
+</head>
+
+<body>
+<div class="contenedor">
+
+    <h1>Crear Cuenta</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="caja">
+            <label>Nombre de usuario</label>
+            <input type="text" name="username">
+        </div>
+
+        <div class="caja">
+            <label>Correo electrónico</label>
+            <input type="email" name="email" required>
+        </div>
+
+        <div class="caja">
+            <label>Contraseña</label>
+            <input type="password" name="password1">
+        </div>
+
+        <div class="caja">
+            <label>Confirmar contraseña</label>
+            <input type="password" name="password2">
+        </div>
+
+        <button type="submit">
+            Registrarse
+        </button>
+
+    </form>
+
+    <p>
+        ¿Ya tienes una cuenta?
+        <a href="{% url 'login' %}">
+            Iniciar sesión
+        </a>
+    </p>
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

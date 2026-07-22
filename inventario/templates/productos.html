@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="content">
+
+    <div class="header-page">
+        <h1>📦 Productos</h1>
+        {% if request.user.is_staff %}
+            <a href="{% url 'agregar_producto' %}" class="btn">
+                + Nuevo Producto
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="section">
+
+        <div class="search">
+
+            <input
+                type="text"
+                placeholder="Buscar producto..."
+            >
+
+        </div>
+
+        <table>
+            <thead>
+
+                <tr>
+
+                    <th>Código</th>
+
+                    <th>Nombre</th>
+
+                    <th>Categoría</th>
+
+                    <th>Marca</th>
+
+                    <th>Proveedor</th>
+
+                    <th>Stock</th>
+
+                    <th>Precio Venta</th>
+
+                    <th>Estado</th>
+
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+                {% for producto in productoss %}
+
+                    <tr>
+                        <td>P{{ producto.codigo }}</td>
+
+                        <td>{{ producto.nombre }}</td>
+
+                        <td>{{ producto.categoria }}</td>
+
+                        <td>{{ producto.marca }}</td>
+
+                        <td>{{ producto.proveedor }}</td>
+
+                        <td>{{ producto.stock }}</td>
+
+                        <td>{{ producto.precio_venta }}</td>
+
+                        <td>
+
+                        {% if producto.stock == 0 %}
+                                <span class="estado no-stock">
+                                    Sin stock
+                                </span>
+                        {% elif producto.stock < 5 %}
+
+                                <span class="estado bajo">
+                                    stock bajo
+                                </span>
+                        {% else %}
+                                <span class="estado disponible">
+                                    Disponible
+                                </span>
+                        {% endif %}
+                        </td>
+
+                        <td>
+                            {% if request.user.is_staff %}
+
+                                <button class="editar">
+                                    ✏ Editar
+                                </button>
+
+                                <button class="eliminar">
+                                    🗑 Eliminar
+                                </button>
+                            {% else %}
+                                <button>Requiere de permisos</button>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
