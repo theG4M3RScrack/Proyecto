@@ -7,7 +7,7 @@
     <div class="header-page">
         <h1>🚚 Proveedores</h1>
         {% if request.user.is_staff %}
-            <a href="#" class="btn">
+            <a href="{% url 'agregar_proveedor' %}" class="btn">
                 + Nuevo Proveedor
             </a>
         {% endif %}

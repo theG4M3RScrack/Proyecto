@@ -36,7 +36,7 @@
 
                     <select name="categoria">
                         {% for categoria in categorias %}
-                            <option>{{ categoria.nombre }}</option>
+                            <option value="{{ categoria.id }}">{{ categoria.nombre }}</option>
                         {% endfor %}
                     </select>
 
@@ -47,7 +47,7 @@
 
                     <select name="marca">
                         {% for marca in marcas %}
-                            <option>{{ marca.nombre }}</option>
+                            <option value="{{ marca.id }}">{{ marca.nombre }}</option>
                         {% endfor %}
                     </select>
 
@@ -58,7 +58,8 @@
 
                     <select name="proveedor">
                         {% for proveedor in proveedores %}
-                            <option>{{ proveedor.nombre }}</option>
+                            <option value="{{ proveedor.id }}">{{ proveedor.nombre }}</option>
+
                         {% endfor %}
                     </select>
 

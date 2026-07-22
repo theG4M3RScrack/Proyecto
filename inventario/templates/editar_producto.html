@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="content">
+    <div class="header-page">
+        <h1>📦 Editar Producto: {{ pagina.nombre }}</h1>
+    </div>
+
+    <div class="section">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Código</label>
+                    <input type="text" name="codigo" value="{{ pagina.codigo }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" name="nombre" value="{{ pagina.nombre }}" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Descripción</label>
+                    <textarea name="descripcion">{{ pagina.descripcion }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select name="categoria">
+                        {% for categoria in categorias %}
+                            <option value="{{ categoria.id }}" {% if categoria.id == pagina.categoria.id %}selected{% endif %}>
+                                {{ categoria.nombre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Marca</label>
+                    <select name="marca">
+                        {% for marca in marcas %}
+                            <option value="{{ marca.id }}" {% if marca.id == pagina.marca.id %}selected{% endif %}>
+                                {{ marca.nombre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Proveedor</label>
+                    <select name="proveedor">
+                        {% for proveedor in proveedores %}
+                            <option value="{{ proveedor.id }}" {% if proveedor.id == pagina.proveedor.id %}selected{% endif %}>
+                                {{ proveedor.nombre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Precio Compra</label>
+                    <input type="number" step="0.01" name="precio_compra" value="{{ pagina.precio_compra }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Precio Venta</label>
+                    <input type="number" step="0.01" name="precio_venta" value="{{ pagina.precio_venta }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Stock Inicial</label>
+                    <input type="number" name="stock" value="{{ pagina.stock }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Stock Mínimo</label>
+                    <input type="number" name="stock_minimo" value="{{ pagina.stock_minimo }}">
+                </div>
+
+                <div class="form-group full">
+                    <label>Imagen Actual</label>
+                    {% if pagina.imagen %}
+                        <p><img src="{{ pagina.imagen.url }}" width="100" alt="Imagen actual"></p>
+                    {% endif %}
+                    <input type="file" name="imagen">
+                </div>
+            </div>
+
+            <div class="buttons">
+                <!-- QUITAMOS EL VÍNCULO <a> DE AQUÍ PARA QUE HAGA SUBMIT CORRECTAMENTE -->
+                <button class="guardar" type="submit">
+                    💾 Guardar Producto
+                </button>
+
+                <a href="{% url 'productos' %}" class="cancelar">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
