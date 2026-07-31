@@ -4,27 +4,31 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="{% static 'core/js/script.js' %}"></script>
         <link href="{% static 'core/style.css' %}" rel="stylesheet">
         <title>Sistema de Inventario</title>
     </head>
     <body>
     <div class="sidebar">
-        <h2>Inventario</h2>
+        <h2>
+            Inventario
+        </h2>
         <a href="{% url 'base' %}">🏠 Dashboard</a>
         <a href="{% url 'productos' %}">📦 Productos</a>
         <a href="{% url 'proveedores' %}">🚚 Proveedores</a>
-        <a href="/wip/">🛒 Compras</a>
-        <a href="/wip/">📈 Movimientos</a>
-        <a href="/wip/">📊 Reportes</a>
-        <a href="/wip/">👥 Usuarios</a>
-        <a href="/wip/">⚙ Configuración</a>
+        {% if request.user.is_staff %}
+            <a href="{% url 'movimientos' %}">📈 Movimientos</a>
+            <a href="{% url 'marcas' %}">📕 Marcas</a>
+            <a href="{% url 'categorias' %}">📚 Categorias</a>
+            <a href="{% url 'usuarios' %}">👥 Usuarios</a>
+        {% endif %}
     </div>
     <div class="main">
         <div class="top">
             <h2>Dashboard</h2>
             <div id = "user">
                 {% if request.user.is_authenticated %}
-                    <div> {{ user.username }} | <form method="POST" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn btn-danger">Cerrar sesión</button></form></div>
+                    <div><a href="{% url 'perfil' %}"><button>{{ user.username }}</button></a>  |  <form method="POST" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn btn-danger">Cerrar sesión</button></form></div>
                 {% else %}
                     <div>Invitado | <button><a style = "text-decoration: none; color: white " href="{% url 'login' %}"> Iniciar sesion</a></button></div>
                 {% endif %}

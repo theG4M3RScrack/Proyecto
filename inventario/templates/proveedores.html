@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 
 {% block content %}
-
+{% load static %}
 <div class="content">
-
+    <script src="{% static 'core/js/script.js' %}"></script>
     <div class="header-page">
         <h1>🚚 Proveedores</h1>
         {% if request.user.is_staff %}
@@ -17,11 +17,14 @@
 
         <div class="search">
 
+
             <input
                 type="text"
+                id="busqueda"
+                class="form-control"
                 placeholder="Buscar proveedores..."
             >
-
+            <div id="resultados"></div>
         </div>
 
         <table>
@@ -36,6 +39,8 @@
 
                     <th>Dirección</th>
 
+                    <th>Acciones</th>
+
                 </tr>
 
             </thead>
@@ -44,14 +49,28 @@
                  {% for proveedor in proveedores %}
 
                     <tr>
-                        <td>{{ proveedor.nombre }}</td>
+                        <td><a style = "text-decoration: none; color: black" href="{% url 'pagina_proveedor' proveedor.id proveedor.nombre %}">{{ proveedor.nombre }}</a></td>
 
                         <td>{{ proveedor.telefono }}</td>
 
                         <td>{{ proveedor.correo }}</td>
 
                         <td>{{ proveedor.direccion }}</td>
+                        <td>
+                        {% if request.user.is_staff %}
 
+                                <button class="editar">
+                                    <a style = "text-decoration: none" href="{% url 'editar_proveedor' proveedor.id %}">✏ Editar</a>
+                                </button>
+
+                                <button class="eliminar">
+                                    <a style = "text-decoration: none; color: white " href="{% url 'eliminar_proveedor' proveedor.id %}">🗑 Eliminar</a>
+
+                                </button>
+                            {% else %}
+                                <button>Requiere de permisos</button>
+                            {% endif %}
+                        </td>
                     </tr>
                 {% endfor %}
 

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="content">
+
+    <div class="header-page">
+        <h1>📦 Nueva Marca</h1>
+    </div>
+
+    <div class="section">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" name="nombre" required>
+                </div>
+            </div>
+
+            <div class="buttons">
+
+                <button class="guardar">
+                    💾 Guardar Marca
+                </button>
+
+                <a href="{% url 'marcas' %}" class="cancelar">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

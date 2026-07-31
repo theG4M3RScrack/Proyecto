@@ -1,10 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'base.html' %}
 
-</body>
-</html>
+{% block content %}
+
+<div class="content">
+
+    <div class="header-page">
+        <h1> 📚 Categorias</h1>
+        {% if request.user.is_staff %}
+            <a href="{% url 'agregar_categoria' %}" class="btn">
+                + Agregar Categorias
+
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="section">
+
+
+
+        <table>
+            <thead>
+
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripcion</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+                {% for categoria in categorias %}
+                    <tr>
+
+                        <td><a style = "text-decoration: none; color: black" href="{% url 'pagina' categoria.id categoria.nombre|slugify %}">{{ categoria.nombre }}</a></td>
+                        <td>{{ categoria.descripcion }}</td>
+                        <td>
+                        {% if request.user.is_staff %}
+
+                                <button class="editar">
+                                    <a style = "text-decoration: none" href="{% url 'editar_categoria' categoria.id %}">✏ Editar</a>
+                                </button>
+
+                                <button class="eliminar">
+                                    <a style = "text-decoration: none; color: white " href="{% url 'eliminar_categoria' categoria.id %}">🗑 Eliminar</a>
+
+                                </button>
+                            {% else %}
+                                <button>Requiere de permisos</button>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

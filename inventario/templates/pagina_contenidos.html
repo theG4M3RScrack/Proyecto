@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="content">
+
+    <div class="header-page">
+        <h1>Contenido</h1>
+    </div>
+
+    <div class="section">
+        <div class = "contenido">
+            {% if tipo == 'categoria' %}
+            	<h1>{{ objeto.nombre }}</h1>
+                <p>{{ objeto.descripcion }}</p>
+            {% elif tipo == 'proveedor' %}
+                <h1>{{ objeto.nombre }}</h1>
+                <p>{{ objeto.telefono }}</p>
+                <p>{{ objeto.correo }}</p>
+                <p>{{ objeto.direccion }}</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+<style>
+    .section {
+        height: 75vh;
+        .contenido {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100%;
+            & > :first-child {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 20%;
+                width: 100%;
+                color: brown;
+                border-bottom: black 1px solid;
+            }
+            & > :last-child {
+                display: flex;
+                padding-top: 25px;
+                justify-content: center;
+                width: 100%;
+                height: 80%;
+            }
+        }
+    }
+
+</style>
+{% endblock %}

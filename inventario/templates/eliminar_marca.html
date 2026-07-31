@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="content">
+    <div class="header-page">
+        <!-- Mostramos una advertencia con el nombre del producto -->
+        <h1>⚠️ ¿Estás seguro de que deseas eliminar el producto "{{ pagina.nombre }}"?</h1>
+        <p>Esta acción no se puede deshacer.</p>
+    </div>
+
+    <div class="section">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="buttons">
+                <!-- Cambiamos el texto y estilo del botón para indicar eliminación -->
+                <button class="eliminar" type="submit" style="background-color: #dc3545; color: white;">
+                    🗑️ Confirmar Eliminación
+                </button>
+
+                <a href="{% url 'marcas' %}" class="cancelar">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

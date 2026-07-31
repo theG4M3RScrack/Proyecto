@@ -15,15 +15,6 @@
 
     <div class="section">
 
-        <div class="search">
-
-            <input
-                type="text"
-                placeholder="Buscar producto..."
-            >
-
-        </div>
-
         <table>
             <thead>
 
@@ -96,6 +87,11 @@
 
                                 <button class="eliminar">
                                     <a style = "text-decoration: none; color: white " href="{% url 'eliminar_producto' producto.id %}">🗑 Eliminar</a>
+
+                                </button>
+
+                                <button class="eliminar" style="background-color: blue">
+                                    <a style = "text-decoration: none; color: white" href="{% url 'nueva_compra' producto.id producto.nombre|slugify %}"> 🛒Comprar</a>
 
                                 </button>
                             {% else %}

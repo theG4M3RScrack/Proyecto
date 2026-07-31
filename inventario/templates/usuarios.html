@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="content">
+
+    <div class="header-page">
+        <h1>Contenido</h1>
+
+    </div>
+
+    <div class="section">
+        <table>
+            <thead>
+
+                <tr>
+                    <th>Nombre de Usuario</th>
+                    <th>Estado</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for usuario in usuarios %}
+                    <tr>
+
+                        <td>{{ usuario.username }}</td>
+                        <td>
+                        {% if usuario.is_superuser %}
+                        	Es Super Usuario
+                        {% elif usuario.is_staff%}
+                            Es Staff
+                        {% elif  usuario.is_authenticated %}
+                            Es usuario
+                        {% endif %} </td>
+                        <td>{{ usuario.first_name }}</td>
+                        <td>{{ usuario.last_name }}</td>
+                        <td>
+                            nada que hacer
+                        </td>
+
+
+
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+{% endblock %}

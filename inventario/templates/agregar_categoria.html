@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="content">
+
+    <div class="header-page">
+        <h1>📚 Nueva Categoria</h1>
+    </div>
+
+    <div class="section">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label>Descripcion</label>
+
+                    <textarea name="descripcion" required></textarea>
+                </div>
+            </div>
+
+            <div class="buttons">
+
+                <button class="guardar">
+                    💾 Guardar Categoria
+                </button>
+
+                <a href="{% url 'categorias' %}" class="cancelar">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
